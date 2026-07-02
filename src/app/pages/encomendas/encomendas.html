@@ -1,0 +1,79 @@
+<main class="page">
+  <a routerLink="/dashboard" class="back">Voltar</a>
+  <h1>Controle de Encomendas</h1>
+  <p>Registre recebimentos, consulte pendencias e marque retiradas.</p>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>{{ editando >= 0 ? 'Editar encomenda' : 'Nova encomenda' }}</h2>
+      <span *ngIf="mensagem" class="message">{{ mensagem }}</span>
+    </div>
+
+    <div class="form-grid">
+      <label>Codigo<input [(ngModel)]="codigo" placeholder="Ex.: EC003"></label>
+      <label>Destinatario<input [(ngModel)]="destinatario" placeholder="Nome do morador"></label>
+      <label>Apartamento<input [(ngModel)]="apartamento" placeholder="Ex.: 101 - Torre A"></label>
+      <label>Data de recebimento<input [(ngModel)]="recebimento" placeholder="22/06/2026"></label>
+      <label>Tipo
+        <select [(ngModel)]="tipo">
+          <option value="Pacote">Pacote</option>
+          <option value="Correspondencia">Correspondencia</option>
+          <option value="Documento">Documento</option>
+        </select>
+      </label>
+      <label>Status
+        <select [(ngModel)]="status">
+          <option value="Na portaria">Na portaria</option>
+          <option value="Retirada">Retirada</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button (click)="cadastrar()">{{ editando >= 0 ? 'Salvar alteracoes' : 'Cadastrar' }}</button>
+      <button class="secondary" *ngIf="editando >= 0" (click)="cancelarEdicao()">Cancelar</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="list-header">
+      <div>
+        <h2>Encomendas registradas</h2>
+        <p>{{ filtrados.length }} registro(s) encontrado(s)</p>
+      </div>
+      <input class="search" [(ngModel)]="pesquisa" placeholder="Pesquisar por codigo, morador, apto ou status">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Codigo</th>
+          <th>Destinatario</th>
+          <th>Apartamento</th>
+          <th>Tipo</th>
+          <th>Recebimento</th>
+          <th>Status</th>
+          <th>Acao</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filtrados">
+          <td>{{ item.codigo }}</td>
+          <td>{{ item.destinatario }}</td>
+          <td>{{ item.apartamento }}</td>
+          <td>{{ item.tipo }}</td>
+          <td>{{ item.recebimento }}</td>
+          <td><span class="status">{{ item.status }}</span></td>
+          <td class="row-actions">
+            <button class="small" (click)="editar(lista.indexOf(item))">Editar</button>
+            <button class="small secondary" (click)="marcarRetirada(lista.indexOf(item))">Retirada</button>
+            <button class="small danger" (click)="remover(lista.indexOf(item))">Excluir</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtrados.length === 0">
+          <td colspan="7" class="empty">Nenhuma encomenda encontrada.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>

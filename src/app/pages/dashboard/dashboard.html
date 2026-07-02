@@ -1,0 +1,65 @@
+<div class="dashboard">
+  <div class="sidebar">
+    <h2>Entrix</h2>
+
+    <button (click)="abrir('/dashboard')">Dashboard</button>
+    <button *ngIf="pode('/pessoas')" (click)="abrir('/pessoas')">Pessoas</button>
+    <button *ngIf="pode('/moradores')" (click)="abrir('/moradores')">Moradores</button>
+    <button *ngIf="pode('/apartamentos')" (click)="abrir('/apartamentos')">Apartamentos</button>
+    <button *ngIf="pode('/entrada-saida')" (click)="abrir('/entrada-saida')">Entrada e Saida</button>
+    <button *ngIf="pode('/encomendas')" (click)="abrir('/encomendas')">Encomendas</button>
+    <button *ngIf="pode('/visitantes')" (click)="abrir('/visitantes')">Visitantes</button>
+    <button *ngIf="pode('/porteiros')" (click)="abrir('/porteiros')">Porteiros</button>
+    <button *ngIf="pode('/avisos')" (click)="abrir('/avisos')">Avisos</button>
+    <button *ngIf="pode('/relatorio')" (click)="abrir('/relatorio')">Relatorios</button>
+    <button class="logout" (click)="sair()">Sair</button>
+  </div>
+
+  <div class="content">
+    <h1>Bem-vindo ao Entrix</h1>
+    <p>Controle do condominio: {{condominio}}</p>
+    <p>Perfil logado: {{perfil}}</p>
+
+    <div class="cards">
+      <div class="card" *ngIf="pode('/pessoas')" (click)="abrir('/pessoas')">
+        <h3>{{pessoas}}</h3>
+        <p>Pessoas</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/moradores')" (click)="abrir('/moradores')">
+        <h3>{{moradores}}</h3>
+        <p>Moradores</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/apartamentos')" (click)="abrir('/apartamentos')">
+        <h3>{{apartamentos}}</h3>
+        <p>Apartamentos</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/entrada-saida')" (click)="abrir('/entrada-saida')">
+        <h3>{{movimentacoes}}</h3>
+        <p>Entrada e Saida</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/encomendas')" (click)="abrir('/encomendas')">
+        <h3>{{encomendas}}</h3>
+        <p>Encomendas</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/visitantes')" (click)="abrir('/visitantes')">
+        <h3>{{visitantes}}</h3>
+        <p>Visitantes</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/porteiros')" (click)="abrir('/porteiros')">
+        <h3>{{porteiros}}</h3>
+        <p>Porteiros</p>
+      </div>
+
+      <div class="card" *ngIf="pode('/avisos')" (click)="abrir('/avisos')">
+        <h3>{{avisos}}</h3>
+        <p>Avisos Ativos</p>
+      </div>
+    </div>
+  </div>
+</div>

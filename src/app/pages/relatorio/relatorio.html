@@ -1,0 +1,66 @@
+<main class="page">
+  <a routerLink="/dashboard" class="back">Voltar</a>
+  <h1>Relatorios</h1>
+  <p>Consulte historicos de entrada, saida, encomendas e comunicados.</p>
+
+  <section class="cards">
+    <div class="card">
+      <strong>{{ registros.length }}</strong>
+      <span>Registros totais</span>
+    </div>
+    <div class="card">
+      <strong>{{ totalEntradas }}</strong>
+      <span>Entradas</span>
+    </div>
+    <div class="card">
+      <strong>{{ totalEncomendas }}</strong>
+      <span>Encomendas</span>
+    </div>
+    <div class="card">
+      <strong>{{ totalPendentes }}</strong>
+      <span>Pendencias</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="filters">
+      <label>Tipo
+        <select [(ngModel)]="filtro">
+          <option value="Todos">Todos</option>
+          <option value="Entrada">Entrada</option>
+          <option value="Saida">Saida</option>
+          <option value="Encomenda">Encomenda</option>
+          <option value="Aviso">Aviso</option>
+        </select>
+      </label>
+
+      <label>Pesquisar
+        <input [(ngModel)]="pesquisa" placeholder="Apartamento, descricao ou status">
+      </label>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Tipo</th>
+          <th>Descricao</th>
+          <th>Apartamento</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filtrados">
+          <td>{{ item.data }}</td>
+          <td>{{ item.tipo }}</td>
+          <td>{{ item.descricao }}</td>
+          <td>{{ item.apartamento }}</td>
+          <td><span class="status">{{ item.status }}</span></td>
+        </tr>
+        <tr *ngIf="filtrados.length === 0">
+          <td colspan="5" class="empty">Nenhum registro encontrado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>

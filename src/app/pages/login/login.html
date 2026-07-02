@@ -1,0 +1,21 @@
+<div class="login-container">
+  <div class="card">
+    <h1>Entrix</h1>
+    <p>{{ modoCadastro ? 'Criar cadastro' : 'Gestao Inteligente para Condominios' }}</p>
+
+    <input *ngIf="modoCadastro" [(ngModel)]="nome" placeholder="Nome completo">
+    <input [(ngModel)]="email" type="email" placeholder="E-mail">
+    <input [(ngModel)]="senha" type="password" placeholder="Senha">
+
+    <span *ngIf="mensagem" class="erro">
+      {{mensagem}}
+    </span>
+
+    <button *ngIf="!modoCadastro" (click)="entrar()">Entrar</button>
+    <button *ngIf="modoCadastro" (click)="cadastrar()">Cadastrar</button>
+
+    <button class="link-button" *ngIf="modoCadastro" (click)="alternarModo()">
+      Ja tenho cadastro
+    </button>
+  </div>
+</div>
