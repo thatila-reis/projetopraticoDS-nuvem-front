@@ -1,0 +1,116 @@
+<main class="page">
+  <header class="topbar">
+    <div>
+      <a routerLink="/dashboard" class="back">Voltar</a>
+      <h1>Cadastro de Moradores</h1>
+      <p>Gerencie os moradores vinculados aos apartamentos do condominio.</p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>{{ editando >= 0 ? 'Editar morador' : 'Novo morador' }}</h2>
+      <span *ngIf="mensagem" class="message">{{ mensagem }}</span>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Nome completo
+        <input [(ngModel)]="nome" placeholder="Ex.: Ana Souza">
+      </label>
+
+      <label>
+        CPF
+        <input [(ngModel)]="cpf" placeholder="000.000.000-00">
+      </label>
+
+      <label>
+        Apartamento
+        <select [(ngModel)]="apartamento" [disabled]="data.ehMorador">
+          <option value="">Selecione um apartamento</option>
+          <option *ngFor="let item of data.apartamentos" [value]="item.numero">
+            {{ item.numero }}{{ item.torre ? ' - ' + item.torre : '' }}
+          </option>
+        </select>
+      </label>
+
+      <label>
+        Telefone
+        <input [(ngModel)]="telefone" placeholder="(31) 99999-9999">
+      </label>
+
+      <label>
+        E-mail
+        <input [(ngModel)]="email" type="email" placeholder="morador@email.com">
+      </label>
+
+      <label>
+        Status
+        <select [(ngModel)]="status">
+          <option value="Ativo">Ativo</option>
+          <option value="Inativo">Inativo</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button (click)="cadastrar()">
+        {{ editando >= 0 ? 'Salvar alteracoes' : 'Cadastrar' }}
+      </button>
+
+      <button type="button" class="secondary" *ngIf="editando >= 0" (click)="cancelarEdicao()">
+        Cancelar
+      </button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="list-header">
+      <div>
+        <h2>Moradores cadastrados</h2>
+        <p>{{ moradoresFiltrados.length }} registro(s) encontrado(s)</p>
+      </div>
+
+      <input class="search" [(ngModel)]="pesquisa" placeholder="Pesquisar por nome, CPF ou apartamento">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>Apartamento</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th>Status</th>
+            <th>Acao</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let morador of moradoresFiltrados">
+            <td>{{ morador.nome }}</td>
+            <td>{{ morador.cpf }}</td>
+            <td>{{ morador.apartamento }}</td>
+            <td>{{ morador.telefone }}</td>
+            <td>{{ morador.email }}</td>
+            <td>
+              <span class="status" [class.inactive]="morador.status === 'Inativo'">
+                {{ morador.status }}
+              </span>
+            </td>
+            <td class="row-actions">
+              <button class="small" (click)="editar(lista.indexOf(morador))">Editar</button>
+              <button class="small danger" (click)="remover(lista.indexOf(morador))">Excluir</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="moradoresFiltrados.length === 0">
+            <td colspan="7" class="empty">Nenhum morador encontrado.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

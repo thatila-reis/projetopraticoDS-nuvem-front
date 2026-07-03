@@ -1,0 +1,89 @@
+<main class="page">
+  <a routerLink="/dashboard" class="back">Voltar</a>
+  <h1>Cadastro de Pessoas</h1>
+  <p>Cadastro geral usado como base para moradores, visitantes e funcionarios.</p>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>{{ editando >= 0 ? 'Editar pessoa' : 'Nova pessoa' }}</h2>
+      <span *ngIf="mensagem" class="message">{{ mensagem }}</span>
+    </div>
+
+    <div class="form-grid">
+      <label>Nome<input [(ngModel)]="nome" placeholder="Nome completo"></label>
+      <label>CPF<input [(ngModel)]="cpf" placeholder="000.000.000-00"></label>
+      <label>Telefone<input [(ngModel)]="telefone" placeholder="(31) 99999-9999"></label>
+      <label>E-mail<input [(ngModel)]="email" type="email" placeholder="pessoa@email.com"></label>
+      <label *ngIf="tipo === 'Morador' || tipo === 'Visitante' || tipo === 'Sindico'">Apartamento
+        <input [(ngModel)]="apartamento" placeholder="Ex.: 101">
+      </label>
+      <label>Tipo
+        <select [(ngModel)]="tipo">
+          <option value="Morador">Morador</option>
+          <option value="Visitante">Visitante</option>
+          <option value="Porteiro">Porteiro</option>
+          <option value="Prestador">Prestador</option>
+          <option value="Sindico" *ngIf="data.ehSindico">Sindico</option>
+        </select>
+      </label>
+      <label>Status
+        <select [(ngModel)]="status">
+          <option value="Ativo">Ativo</option>
+          <option value="Inativo">Inativo</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button [disabled]="salvando" (click)="cadastrar()">{{ salvando ? 'Salvando...' : (editando >= 0 ? 'Salvar alteracoes' : 'Cadastrar') }}</button>
+      <button class="secondary" [disabled]="salvando" *ngIf="editando >= 0" (click)="cancelarEdicao()">Cancelar</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="list-header">
+      <div>
+        <h2>Pessoas cadastradas</h2>
+        <p>{{ carregando ? 'Carregando registros...' : (filtrados.length + ' registro(s) encontrado(s)') }}</p>
+      </div>
+      <input class="search" [(ngModel)]="pesquisa" placeholder="Pesquisar por nome, CPF, tipo ou status">
+    </div>
+
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+          <th>Tipo</th>
+          <th>Status</th>
+          <th>Acao</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filtrados">
+          <td>{{ item.nome }}</td>
+          <td>{{ item.cpf }}</td>
+          <td>{{ item.telefone }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.tipo }}</td>
+          <td><span class="status">{{ item.status }}</span></td>
+          <td class="row-actions">
+            <button class="small" [disabled]="salvando" (click)="editar(item)">Editar</button>
+            <button class="small" [disabled]="salvando" *ngIf="data.ehSindico && item.tipo !== 'Sindico'" (click)="transformarSindico(item)">Tornar sindico</button>
+            <button class="small danger" [disabled]="salvando" (click)="remover(item)">Excluir</button>
+          </td>
+        </tr>
+        <tr *ngIf="carregando && filtrados.length === 0">
+          <td colspan="7" class="empty">Carregando pessoas cadastradas...</td>
+        </tr>
+        <tr *ngIf="!carregando && filtrados.length === 0">
+          <td colspan="7" class="empty">Nenhuma pessoa encontrada.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,81 @@
+<main class="page">
+  <a routerLink="/dashboard" class="back">Voltar</a>
+  <h1>Cadastro de Avisos</h1>
+  <p>Publique comunicados para moradores, torres ou todo o condominio.</p>
+
+  <section class="panel" *ngIf="dataService.ehSindico">
+    <div class="panel-header">
+      <h2>{{ editando >= 0 ? 'Editar aviso' : 'Novo aviso' }}</h2>
+      <span *ngIf="mensagem" class="message">{{ mensagem }}</span>
+    </div>
+
+    <div class="form-grid">
+      <label>Titulo<input [(ngModel)]="titulo" placeholder="Titulo do aviso"></label>
+      <label>Publico
+        <select [(ngModel)]="publico">
+          <option *ngFor="let opcao of opcoesPublico" [value]="opcao">{{ opcao }}</option>
+        </select>
+      </label>
+      <label>Data<input [(ngModel)]="data" placeholder="30/06/2026"></label>
+      <label>Prioridade
+        <select [(ngModel)]="prioridade">
+          <option value="Normal">Normal</option>
+          <option value="Alta">Alta</option>
+          <option value="Urgente">Urgente</option>
+        </select>
+      </label>
+      <label>Status
+        <select [(ngModel)]="status">
+          <option value="Publicado">Publicado</option>
+          <option value="Rascunho">Rascunho</option>
+          <option value="Arquivado">Arquivado</option>
+        </select>
+      </label>
+      <label class="wide">Descricao<textarea [(ngModel)]="descricao" placeholder="Escreva o comunicado"></textarea></label>
+    </div>
+
+    <div class="actions">
+      <button (click)="cadastrar()">{{ editando >= 0 ? 'Salvar alteracoes' : 'Cadastrar' }}</button>
+      <button class="secondary" *ngIf="editando >= 0" (click)="cancelarEdicao()">Cancelar</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="list-header">
+      <div>
+        <h2>Avisos cadastrados</h2>
+        <p>{{ filtrados.length }} registro(s) encontrado(s)</p>
+      </div>
+      <input class="search" [(ngModel)]="pesquisa" placeholder="Pesquisar por titulo, publico ou status">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Titulo</th>
+          <th>Publico</th>
+          <th>Data</th>
+          <th>Prioridade</th>
+          <th>Status</th>
+          <th *ngIf="dataService.ehSindico">Acao</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filtrados">
+          <td>{{ item.titulo }}</td>
+          <td>{{ item.publico }}</td>
+          <td>{{ item.data }}</td>
+          <td>{{ item.prioridade }}</td>
+          <td><span class="status">{{ item.status }}</span></td>
+          <td class="row-actions" *ngIf="dataService.ehSindico">
+            <button class="small" (click)="editar(lista.indexOf(item))">Editar</button>
+            <button class="small danger" (click)="remover(lista.indexOf(item))">Excluir</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtrados.length === 0">
+          <td [attr.colspan]="dataService.ehSindico ? 6 : 5" class="empty">Nenhum aviso encontrado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
