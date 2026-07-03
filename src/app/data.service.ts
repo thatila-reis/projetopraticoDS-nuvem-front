@@ -8,7 +8,7 @@ type RegistroApi = Record<string, any>;
   providedIn: 'root'
 })
 export class DataService {
-  private readonly apiUrl = (window as any).ENTRIX_API_URL || 'http://localhost:8080/api';
+  private readonly apiUrl = (window as any).ENTRIX_API_URL || 'https://projetopraticods-nuvem.onrender.com/api';
 
   condominioNome = 'Vale do Aco Pallace';
 
